@@ -1,6 +1,6 @@
 ---
 name: temporal-workflow-design-critic
-description: Review Temporal workflow designs, specs, architecture docs, implementation plans, and code-generation outputs for fitness, correctness, production readiness, and best-practice compliance. Use this skill when asked to critique or score a Temporal workflow design.
+description: Critique, audit, or score a Temporal workflow design for correctness, production readiness, and best-practice compliance. Use when asked to review a Temporal architecture, evaluate whether a design is production ready, identify anti-patterns or risks, assess Temporal fitness for a use case, or give a design a thumbs up/down. Not for writing or debugging Temporal code — use temporal-developer for that.
 ---
 
 # Temporal Workflow Design Critic
