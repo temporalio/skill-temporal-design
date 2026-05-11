@@ -82,9 +82,9 @@ When reviewing a design, follow this sequence:
 
 For detailed guidance during review, consult these supporting files:
 
-- [rubric.md](rubric.md) — Complete review rubric covering Temporal fit, workflows, child workflows, activities, signals, queries, updates, workers, timers, side effects, data converters, visibility, versioning, Continue-As-New, sessions, and storage optimization (sections 1-16).
-- [checklist.md](checklist.md) — Structured pass/fail/inconclusive checklist for all review categories.
-- [decision-guide.md](decision-guide.md) — Verdict rubric (approve, approve with changes, needs revision, high risk), open questions template, and optional structured JSON output format.
+- [rubric.md](references/rubric.md) — Complete review rubric covering Temporal fit, workflows, child workflows, activities, signals, queries, updates, workers, timers, side effects, data converters, visibility, versioning, Continue-As-New, sessions, and storage optimization (sections 1-16).
+- [checklist.md](references/checklist.md) — Structured pass/fail/inconclusive checklist for all review categories.
+- [decision-guide.md](references/decision-guide.md) — Verdict rubric (approve, approve with changes, needs revision, high risk), open questions template, and optional structured JSON output format.
 
 ## Output contract
 
