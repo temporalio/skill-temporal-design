@@ -38,6 +38,7 @@ Use when the design includes:
 
 When the source material is incomplete, ask targeted questions such as:
 
+- Is the target deployment Temporal Cloud or self-hosted?
 - What is the expected peak workflow start rate?
 - What is the longest expected workflow duration?
 - How many activities and child workflows can occur per execution?

@@ -349,6 +349,8 @@ Inspect whether:
 - worker-side concurrency and rate limits are intentional
 - server-side task queue activity limits are configured consistently
 
+Note: server-side rate limiting is configured differently on Cloud (namespace settings via UI/tcld) vs self-hosted (dynamic config). Verify the design targets the correct mechanism.
+
 ### Questions to ask
 
 - Why are there multiple task queues?
@@ -420,6 +422,8 @@ Check whether serialization, compression, and encryption choices are safe and op
 - key rotation must be considered if encryption is used
 - search attributes are not protected by custom converters or codecs
 
+Note: both Cloud and self-hosted support codec servers for decoding payloads in the UI and CLI. Cloud encrypts data at rest automatically with AES-256-GCM — custom encryption via a Payload Codec is for zero-trust requirements. Self-hosted has no automatic encryption at rest — you must implement a custom Payload Codec if encryption is needed.
+
 ### Cross-language datetime/duration warning
 
 Flag designs that:
@@ -439,6 +443,8 @@ Verify whether converter or codec latency:
 ### Search attributes
 
 Verify search attributes are used only for operational visibility, not business logic.
+
+Note: both Cloud and self-hosted support custom search attributes, but per-namespace limits differ. Cloud allows up to 40 Keyword attributes and 20 of most other types. Self-hosted with SQL (v1.20+) allows fewer per namespace (e.g., 10 Keyword, 3 of most others). Self-hosted with Elasticsearch has no per-namespace limits but is subject to Elasticsearch mapping limits. Verify limits against the target deployment.
 
 Flag:
 
@@ -521,3 +527,5 @@ Check whether long-running workflows control storage growth and event-history co
 - use references for large objects
 - use Continue-As-New strategically
 - avoid unnecessary history growth through over-fragmentation or excessive messaging
+
+Note: Cloud retention is configurable from 1-90 days (default 30) via UI or tcld. Self-hosted retention is set when creating or updating a namespace via CLI or SDK. Verify the retention period is appropriate for the workflow's expected duration and audit requirements.

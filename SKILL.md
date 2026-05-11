@@ -53,6 +53,7 @@ Do not demand perfection. Accept reasonable tradeoffs, but clearly flag risks, a
 
 This skill works best when the user provides some combination of:
 
+- deployment model (Temporal Cloud or self-hosted)
 - use-case description
 - workflow diagram
 - workflow code or pseudocode
