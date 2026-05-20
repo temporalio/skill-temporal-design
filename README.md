@@ -19,8 +19,18 @@ Each review produces a structured verdict (approve / approve with changes / need
 
 ## Installation
 
-### Via manually cloning the skill repo
+### Via manual clone (user-level)
 
-1. `mkdir -p ~/.claude/skills && git clone https://github.com/temporalio/skill-temporal-design ~/.claude/skills/temporal-design`
+Cloning into `~/.claude/skills/` makes the skill available across all sessions and projects for your user.
 
-Appropriately adjust the installation directory based on your coding agent.
+```bash
+mkdir -p ~/.claude/skills && git clone https://github.com/temporalio/skill-temporal-design ~/.claude/skills/temporal-design
+```
+
+### Via CLI flag (per-session)
+
+```bash
+claude --plugin-dir /path/to/skill-temporal-design
+```
+
+This loads the skill for a single session without permanently installing it.
