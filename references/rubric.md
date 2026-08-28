@@ -116,6 +116,20 @@ Flag:
 
 ## 3. Child workflow review
 
+### Activity vs Standalone Activity vs Workflow
+
+Before evaluating child-workflow fit, check whether a workflow is even needed.
+
+- if the use case is a single durable job (send an email, process a webhook, sync a record) with no multi-step orchestration, prefer a Standalone Activity over wrapping the activity in a throwaway workflow
+- use a workflow when you need to orchestrate multiple activities, coordinate state across steps, or need signals, queries, or updates
+
+Flag:
+
+- a workflow that exists only to call one activity, where a Standalone Activity would remove the orchestration overhead
+- a Standalone Activity used where multi-step coordination is actually needed (missing retryable sub-steps, no compensation logic)
+
+Note: Standalone Activities are in Public Preview as of August 2026, not General Availability (GA). Raise the release stage with the customer before recommending them for production. Supported in the Go, Python, Java, .NET, TypeScript, and Ruby software development kits (SDKs); not yet supported in Rust or PHP. Requires Temporal Server v1.31.0 or higher, bundled with Temporal CLI v1.7.0 or higher. Pause, reset, and update are not supported until GA.
+
 ### Default rule
 
 When in doubt, prefer an activity over a child workflow.
@@ -330,10 +344,26 @@ Check topology and routing for correctness, availability, and intent.
 
 ### Unique task queues are justified for:
 
-- rate limiting
-- routing to special hardware such as GPUs
+- rate limiting a shared downstream dependency, where one requests-per-second cap must apply to a whole class of work regardless of tenant
+- routing to special hardware such as graphics processing units (GPUs)
 - worker-local filesystem or privileged environment access
-- workload isolation or differentiated priority
+- workload isolation requiring hard capacity guarantees, not just proportional fairness
+
+### Priority and Fairness (prefer over queue-splitting)
+
+Default to Task Queue Priority and Fairness within a single task queue instead of creating separate queues for priority or multi-tenancy concerns.
+
+- use Priority (priority key, an integer from 1 to 5 where lower is higher priority, default 3) when work types on the same queue have different urgency
+- use Fairness (fairness key, fairness weight) when one tenant or workload could otherwise starve others sharing a queue
+- reserve dedicated task queues for cases where proportional fairness is not enough and hard throughput isolation between tiers is required
+
+Flag:
+
+- separate task queues created solely to achieve execution ordering or tenant fairness, where Priority or Fairness on one queue would do it with less operational overhead
+- Fairness used as a hard rate limiter instead of the requests-per-second limits `queue-rps-limit` and `fairness-key-rps-limit-default`, set via `temporal task-queue config set`
+- no consideration of Fairness billing impact on Cloud when recommending it to a customer
+
+Note: Task Queue Priority and Task Queue Fairness are both Generally Available (GA) as of Temporal Server v1.31.0 and on Temporal Cloud. Priority is enabled by default on both. Fairness is opt-in: toggle it per namespace in the Cloud UI, or set `matching.enableFairness` in dynamic config when self-hosting. Fairness is a paid feature on Cloud. For each hour it is enabled on a namespace, an additional 0.1 Action is billed per Action in that namespace, whether or not any workflow or activity actually sets a fairness key. Self-hosted Fairness carries no such charge.
 
 ### Flag:
 
