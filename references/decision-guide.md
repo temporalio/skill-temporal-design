@@ -50,6 +50,8 @@ When the source material is incomplete, ask targeted questions such as:
 - Are there cross-namespace or cross-service workflow communications?
 - Are search attributes used only for visibility?
 - What is the versioning plan for workflow changes?
+- Would a Standalone Activity remove unnecessary workflow overhead here?
+- Is task queue splitting solving a hard isolation problem, or would Priority/Fairness on one queue suffice?
 
 # Optional structured output
 

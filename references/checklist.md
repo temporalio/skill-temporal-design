@@ -37,6 +37,7 @@ Score each item as one of:
 - Retry policy is intentional
 - Cancellation handling is correct
 - Local activities are justified
+- Standalone Activity considered where no multi-step orchestration is needed
 
 ## Signals
 
@@ -62,6 +63,7 @@ Score each item as one of:
 - Worker count supports high availability
 - Registrations are consistent per task queue
 - Task queue strategy is intentional
+- Priority/Fairness considered before splitting task queues for priority or tenancy reasons
 - Rate limiting is considered
 - Ordering assumptions are valid
 
